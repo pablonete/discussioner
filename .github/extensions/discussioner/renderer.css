@@ -1,0 +1,231 @@
+:root {
+    color-scheme: light dark;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: Canvas;
+    color: CanvasText;
+}
+
+header {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid color-mix(in srgb, CanvasText 18%, transparent);
+    padding: 8px 14px;
+}
+
+main {
+    display: grid;
+    gap: 12px;
+    height: calc(100vh - 50px);
+    box-sizing: border-box;
+    padding: 12px 20px 14px;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin: 0 0 6px;
+}
+
+input,
+select,
+textarea,
+button {
+    font: inherit;
+}
+
+input,
+select,
+textarea {
+    box-sizing: border-box;
+    width: 100%;
+    border: 1px solid color-mix(in srgb, CanvasText 24%, transparent);
+    border-radius: 8px;
+    padding: 10px;
+    background: Canvas;
+    color: CanvasText;
+}
+
+textarea {
+    min-height: 0;
+    height: 100%;
+    resize: vertical;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    line-height: 1.45;
+}
+
+button {
+    position: relative;
+    border: 1px solid #0969da;
+    border-radius: 8px;
+    padding: 10px 12px;
+    color: white;
+    background: #0969da;
+    cursor: pointer;
+    font-weight: 650;
+}
+
+button.outline,
+button.secondary {
+    color: #0969da;
+    background: transparent;
+    border-color: #0969da;
+}
+
+button:disabled {
+    cursor: wait;
+    opacity: 0.65;
+}
+
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 6px;
+    flex: 0 0 auto;
+}
+
+.mode-toggle {
+    display: inline-flex;
+}
+
+.mode-toggle button {
+    border-radius: 0;
+}
+
+.mode-toggle button:first-child {
+    border-radius: 8px 0 0 8px;
+}
+
+.mode-toggle button:last-child {
+    border-left: 0;
+    border-radius: 0 8px 8px 0;
+}
+
+.mode-toggle button.selected {
+    color: white;
+    background: #0969da;
+}
+
+button.compact {
+    padding: 7px 9px;
+    font-size: 13px;
+    line-height: 1.1;
+    white-space: nowrap;
+}
+
+.row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    align-items: end;
+    margin-bottom: 10px;
+}
+
+main > section {
+    display: flex;
+    min-height: 0;
+    flex-direction: column;
+}
+
+.editor {
+    display: flex;
+    min-height: 0;
+    flex: 1 1 auto;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0;
+    align-items: center;
+}
+
+.panel {
+    border: 1px solid color-mix(in srgb, CanvasText 18%, transparent);
+    border-radius: 12px;
+    padding: 14px;
+    min-width: 0;
+}
+
+.status {
+    white-space: pre-wrap;
+    border-left: 4px solid #0969da;
+    background: color-mix(in srgb, #0969da 10%, transparent);
+    padding: 10px 12px;
+    border-radius: 8px;
+    margin-top: 12px;
+}
+
+.error {
+    border-left-color: #b60205;
+    background: color-mix(in srgb, #b60205 12%, transparent);
+}
+
+.muted {
+    color: color-mix(in srgb, CanvasText 62%, transparent);
+}
+
+.subtitle {
+    max-width: 620px;
+    font-size: 13px;
+    line-height: 1.3;
+}
+
+.preview {
+    display: none;
+    min-height: 0;
+    width: 100%;
+    overflow: auto;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.preview img {
+    max-width: 100%;
+    border-radius: 8px;
+}
+
+.meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+.publish-panel {
+    display: none;
+    margin-top: 12px;
+}
+
+.publish-panel.open {
+    display: block;
+}
+
+.editor.previewing textarea {
+    display: none;
+}
+
+.editor.previewing .preview {
+    display: block;
+}
+
+@media (max-width: 720px) {
+    header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .toolbar {
+        justify-content: flex-start;
+    }
+}
